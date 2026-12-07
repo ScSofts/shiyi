@@ -1,20 +1,23 @@
-﻿# 渚濊禆
+﻿# 依赖
 node_modules/
 .pnpm-store/
 
-# 閿佹枃浠朵笉鎻愪氦锛堝ぇ瀹剁敤鐨勫寘绠＄悊鍣ㄥ彲鑳戒笉鍚岋紝閬垮厤浜掔浉瑕嗙洊锛?pnpm-lock.yaml
+# 锁文件不提交（大家用的包管理器可能不同，避免互相覆盖）
+pnpm-lock.yaml
 package-lock.json
 yarn.lock
 
-# 鏋勫缓浜х墿
+# 构建产物
 dist/
 build/
 *.tsbuildinfo
 
-# 杩愯鏃舵暟鎹紙鐓х墖鍜屾暟鎹簱涓嶈繘浠撳簱锛屼絾淇濈暀鐩綍缁撴瀯锛?data/*
+# 运行时数据（照片和数据库不进仓库，只保留目录结构）
+data/*
 !data/.gitkeep
 
-# 鐜鍙橀噺锛歛pi/.env 鏄紑鍙戠敤鐨勯粯璁ら厤缃紝鏁呮剰鎻愪氦锛?# 涓嬮潰杩欎簺鏄釜浜鸿鐩栨枃浠讹紝涓嶈繘浠撳簱
+# 环境变量：api/.env 是开发用的默认配置，故意提交
+# 下面这些是个人覆盖文件，不进仓库
 .env.local
 *.env.local
 .env.production
@@ -28,7 +31,8 @@ venv/
 ai/models/
 ai/data/
 
-# IntelliJ IDEA锛堝彧蹇界暐涓汉鏂囦欢锛?idea/vcs.xml 绛夊叡浜厤缃細鎻愪氦锛?.idea/workspace.xml
+# IntelliJ IDEA（只忽略个人文件，.idea/vcs.xml 等共享配置会提交）
+.idea/workspace.xml
 .idea/usage.statistics.xml
 .idea/tasks.xml
 .idea/shelf/
@@ -45,11 +49,12 @@ ai/data/
 .vscode/*
 !.vscode/extensions.json
 
-# 鏃ュ織涓庝复鏃舵枃浠?*.log
+# 日志与临时文件
+*.log
 .DS_Store
 Thumbs.db
 
-# 娴嬭瘯浜х墿
+# 测试产物
 api/prisma/test.db
 api/prisma/test.db-journal
 api/.test-data/
