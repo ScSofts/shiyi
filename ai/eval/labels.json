@@ -1,0 +1,121 @@
+{
+  "_说明": "按真实照片内容标注，共 18 条查询",
+  "queries": [
+    {
+      "q": "大熊猫",
+      "expect": [
+        "cmwlyka1j000jk4cquyw9wa2q"
+      ]
+    },
+    {
+      "q": "熊猫",
+      "expect": [
+        "cmwlyka1j000jk4cquyw9wa2q"
+      ]
+    },
+    {
+      "q": "四川火锅",
+      "expect": [
+        "cmwlyka4r000pk4cqmzivgmht"
+      ]
+    },
+    {
+      "q": "火锅",
+      "expect": [
+        "cmwlyka4r000pk4cqmzivgmht"
+      ]
+    },
+    {
+      "q": "故宫",
+      "expect": [
+        "cmwlyka7h000tk4cq6eoxebyl"
+      ]
+    },
+    {
+      "q": "颐和园",
+      "expect": [
+        "cmwlykaad000zk4cqlmjz4h8u"
+      ]
+    },
+    {
+      "q": "皇家园林古建筑",
+      "expect": [
+        "cmwlykaad000zk4cqlmjz4h8u",
+        "cmwlyka7h000tk4cq6eoxebyl"
+      ]
+    },
+    {
+      "q": "毕业典礼",
+      "expect": [
+        "cmwlyqs4h001lk4cq1t3gf65f"
+      ]
+    },
+    {
+      "q": "毕业合影",
+      "expect": [
+        "cmwlykadf0015k4cqyt542hsh"
+      ]
+    },
+    {
+      "q": "西湖",
+      "expect": [
+        "cmwlyk9t40003k4cqw2iu86m9",
+        "cmwlyk9q40001k4cqnqv5koa9"
+      ]
+    },
+    {
+      "q": "断桥",
+      "expect": [
+        "cmwlyk9t40003k4cqw2iu86m9"
+      ]
+    },
+    {
+      "q": "日落",
+      "expect": [
+        "cmwlyk9q40001k4cqnqv5koa9",
+        "cmwlyk9z4000dk4cq7fu77zri"
+      ]
+    },
+    {
+      "q": "樱花",
+      "expect": [
+        "cmwlyk9w30009k4cqgdjd2jjp"
+      ]
+    },
+    {
+      "q": "校园",
+      "expect": [
+        "cmwlyk9w30009k4cqgdjd2jjp",
+        "cmwlyqgcx001fk4cq36nlyaxh"
+      ]
+    },
+    {
+      "q": "沙滩海边",
+      "expect": [
+        "cmwlyk9z4000dk4cq7fu77zri"
+      ]
+    },
+    {
+      "q": "汽车赛车",
+      "expect": [
+        "cmwlyr7ue001rk4cq2i1o86ca"
+      ]
+    },
+    {
+      "q": "朋友聚会吃饭",
+      "expect": [
+        "cmwlyr3ie001nk4cq0fhvrhde"
+      ]
+    },
+    {
+      "q": "宇航员肖像",
+      "expect": [
+        "cmwm0h91v000138mqrhn94g9p",
+        "cmwm0h94c000338mqden1clt8",
+        "cmwm0h96g000538mq3jeeut9t",
+        "cmwm0h990000738mqubi6g0aj",
+        "cmwm0h9bx000938mq4gqiyr8o"
+      ]
+    }
+  ]
+}

@@ -48,11 +48,18 @@ shiyi/
 ├── data/                # 运行时数据（不进 git）
 │   ├── app.db
 │   └── uploads/
+├── scripts/             # 启动 / 备份脚本
+│   ├── start.ps1        # 一键启动（自动检查环境）
+│   └── backup.ps1       # 数据备份 / 恢复
 └── docs/
-    ├── roles-and-acceptance.md   # ★ 分工与验收标准（先看这个）
-    ├── api-contract.md           # ★ 接口契约（改接口先改它）
-    ├── database.md               # ★ 数据库怎么用（查数据 / 重置 / 改表）
-    └── dev-rules.md              # 开发规范
+    ├── midterm-demo.md          # ★ 中期演示手册（详细版）
+    ├── demo-5min.md             # ★ 5 分钟演示稿（直接念）
+    ├── deploy.md                # ★ 部署与运行指南（新机器怎么跑）
+    ├── ai-report.md             # ★ AI 效果报告（Recall@10、阈值标定、性能）
+    ├── roles-and-acceptance.md  # 分工与验收标准
+    ├── api-contract.md          # 接口契约（改接口先改它）
+    ├── database.md              # 数据库怎么用（查数据 / 重置 / 改表）
+    └── dev-rules.md             # 开发规范
 ```
 
 ---
@@ -119,6 +126,17 @@ npm run dev
 # npm run dev:webapi
 ```
 
+**或者用一键启动脚本**（会自动检查环境、装缺失依赖、初始化数据库，并提示缺什么）：
+
+```powershell
+.\scripts\start.ps1              # 全部服务 + 真实 AI 模型
+.\scripts\start.ps1 -NoAI        # 只起前后端（没装 Python 时用）
+.\scripts\start.ps1 -MockAI      # AI 用假向量，秒起
+```
+
+> 首次运行脚本若报"禁止运行脚本"：
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
 然后浏览器打开 <http://localhost:5173>，用默认账号登录：
 
 ```
@@ -145,7 +163,19 @@ npm run dev
 |---|---|
 | <http://localhost:5173> | 前端（登录后能看到时间轴、人物、地图、搜索、相册） |
 | <http://localhost:3000/api/health> | 后端健康检查，会同时告诉你 AI 服务通不通 |
-| <http://localhost:8000/health> | AI 服务，返回 `{"status":"ok","mode":"mock"}` |
+| <http://localhost:8000/health> | AI 服务，返回 `{"status":"ok","mode":"real"}` |
+| <http://localhost:8000/stats> | AI 索引统计（已编码照片/人脸/人物数） |
+
+> AI 冷启动需要 **25~35 秒**加载模型，期间 `/health` 连不上属正常。
+
+### 数据备份 / 恢复
+
+```powershell
+.\scripts\backup.ps1            # 备份数据库 + 照片 + 缩略图 + AI 索引（自动压缩，保留最近 10 份）
+.\scripts\backup.ps1 -Restore backups\20261207-200213.zip   # 恢复
+```
+
+> clone 下来是**空库**（无照片、无人物、无相册）。演示前需自己上传照片，或用备份恢复。
 
 ### 常见问题
 

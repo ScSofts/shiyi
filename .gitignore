@@ -1,4 +1,4 @@
-﻿# 依赖
+# 依赖
 node_modules/
 .pnpm-store/
 
@@ -53,6 +53,9 @@ ai/data/
 *.log
 .DS_Store
 Thumbs.db
+
+# 数据备份（含个人照片，绝不进仓库）
+backups/
 
 # 测试产物
 api/prisma/test.db
