@@ -182,16 +182,16 @@ export function useMapPoints() {
 }
 
 export function useMapAssets(point: MapPoint | null) {
-  const filter = point?.city ? { city: point.city } : point && { lat: point.lat, lng: point.lng }
+  // 点击具体点位时按经纬度精确下钻（后端会按同一网格聚合），
+  // 只有点了"城市级"入口才按城市筛选 —— 否则点位显示 1 张、点开却是整座城市的照片。
+  const filter = point ? { lat: point.lat, lng: point.lng } : null
   return useInfiniteQuery({
     queryKey: [...MAP_ASSETS_KEY, filter],
     enabled: point !== null,
     initialPageParam: 1,
     queryFn: ({ pageParam, signal }) => {
       const params = new URLSearchParams({ page: String(pageParam), pageSize: String(PAGE_SIZE) })
-      if (point?.city) {
-        params.set('city', point.city)
-      } else if (point) {
+      if (point) {
         params.set('lat', String(point.lat))
         params.set('lng', String(point.lng))
       }

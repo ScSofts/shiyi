@@ -14,7 +14,7 @@
 | **AI 是真实模式** | 打开 <http://localhost:8000/health>，必须返回 `{"status":"ok","mode":"real"}`。如果是 `mock`，重启用 `npm run dev`（现在默认就是 real）；**首次启动要等 15 秒加载模型** |
 | 分享链接先开好 | 新开一个**无痕窗口**，打开 <http://localhost:5173/s/Qvn4IdzWFVMY0CnS>，确认能看到"毕业旅行"3 张图。演示时直接切窗口 |
 | 标签页准备 | ① 时间轴 ② 人物 ③ 地图 ④ 搜索 ⑤ 相册 ⑥ 无痕分享页 |
-| 当前数据 | **33 张真实照片（Wikimedia Commons：13 张风景/场景 + 20 张单人肖像）/ 6 个人物（Mae Jemison 5 张、Sally Ride 4 张、Peggy Whitson / Sunita Williams / Chris Hadfield 各 3 张、Eileen Collins 2 张，均为单人肖像自动归组）/ 4 个城市地图点 / 2 个相册（毕业旅行 3 张、海边度假 1 张）** |
+| 当前数据 | **38 张真实照片（Wikimedia Commons / Pexels：13 张有 GPS 的风景·生活照 + 20 张单人肖像 + 5 张无 GPS）/ 9 个人物（Mae Jemison 5 张、Sally Ride 4 张等，均为单人肖像自动归组）/ 11 个地图点位（13 张，分布在北京/杭州/成都/厦门）/ 3 个相册（毕业旅行 3 张、海边度假 1 张、111 1 张）** |
 | 关掉无关窗口 | 特别是 IDEA 的编译输出、终端里的报错 |
 
 > **服务重启命令**（万一挂了）：
